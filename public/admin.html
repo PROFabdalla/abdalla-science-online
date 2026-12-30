@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لوحة التحكم · مسابقة العلوم</title>
+<style>
+  :root{
+    --navy:#0f1848; --navy-2:#1b2a6b; --gold:#e8d200; --gold-soft:#fff8cc;
+    --page:#fdfcfb; --ink:#4d3533; --ink-2:rgba(77,53,51,.68); --hair:rgba(77,53,51,.12);
+    --card:#fff; --ok:#1b6b3a; --ok-bg:#eaf7ee; --stop:#a4161a; --stop-bg:#fdecec;
+    --shadow:0 1px 2px rgba(15,24,72,.06), 0 10px 24px rgba(15,24,72,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI","Noto Kufi Arabic",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+  .top-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand .mark{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;flex:0 0 auto}
+  .brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:rgba(255,255,255,.66)}
+  .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:700;color:#0f1848;
+        background:var(--gold);padding:9px 14px;border-radius:11px;box-shadow:0 2px 0 rgba(0,0,0,.18);white-space:nowrap;flex:0 0 auto}
+  .back:hover{filter:brightness(1.06)}
+
+  main{max-width:1000px;margin:0 auto;padding:22px 20px 60px}
+
+  /* intro */
+  .intro{background:linear-gradient(160deg,#fff,#fbfaf6);border:1px solid var(--hair);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:18px}
+  .intro h2{margin:0 0 6px;font-size:17px}
+  .intro p{margin:0;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+  .intro .who{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#eef1fa;border:1px solid #dfe4f5;color:var(--navy);
+        font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:99px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#1b6b3a;box-shadow:0 0 0 3px rgba(27,107,58,.16)}
+
+  /* account cards */
+  .list{display:flex;flex-direction:column;gap:14px}
+  .acc{background:var(--card);border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .acc-head{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--hair);background:linear-gradient(180deg,#fff,#fcfbf9)}
+  .avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:19px;flex:0 0 auto;
+        background:var(--navy);color:var(--gold);letter-spacing:.5px}
+  .acc-title{min-width:0;flex:1 1 auto}
+  .acc-title .mail{font-size:15px;font-weight:800;direction:ltr;text-align:right;word-break:break-all}
+  .acc-title .meta{font-size:12px;color:var(--ink-2);margin-top:3px}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+  .chip.on{background:var(--ok-bg);color:var(--ok);border-color:#c3e6cf}
+  .chip.off{background:var(--stop-bg);color:var(--stop);border-color:#f3c2c2}
+  .chip.adm{background:var(--gold-soft);color:#7a6b00;border-color:#f0e07a}
+
+  .acc-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .field{padding:16px 18px}
+  .field + .field{border-inline-start:1px solid var(--hair)}
+  .field label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:8px}
+  .row{display:flex;gap:8px;align-items:center}
+  input{flex:1 1 auto;min-width:0;font:inherit;font-size:14px;padding:11px 13px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;color:var(--ink)}
+  input[type=email],input[type=password],input[type=text]{direction:ltr;text-align:left}
+  input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,24,72,.08)}
+  .btn{font:inherit;font-size:13.5px;font-weight:800;padding:11px 15px;border-radius:12px;border:1.5px solid var(--hair);
+        background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;transition:.15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+  input[disabled]{background:#f4f2ee;color:var(--ink-2);cursor:not-allowed}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.stop{background:var(--stop-bg);border-color:#f3c2c2;color:var(--stop)}
+  .btn.go{background:var(--ok-bg);border-color:#c3e6cf;color:var(--ok)}
+  .btn.eye{padding:11px;width:44px;flex:0 0 auto;display:grid;place-items:center}
+  .hint{font-size:11.5px;color:var(--ink-2);margin:9px 0 0;line-height:1.7}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;background:#fbfaf7;border-top:1px solid var(--hair);flex-wrap:wrap}
+  .foot .note{font-size:11.5px;color:var(--ink-2)}
+
+  /* toast */
+  #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-140%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;
+        font-size:13.5px;font-weight:700;box-shadow:0 12px 30px rgba(15,24,72,.28);transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
+  #toast.show{transform:translate(-50%,0)}
+  #toast.err{background:var(--stop)}
+  #toast.ok{background:#14603a}
+  .skeleton{height:120px;border-radius:18px;background:linear-gradient(90deg,#f6f5f2,#efece7,#f6f5f2);background-size:200% 100%;animation:sk 1.2s infinite}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .empty{text-align:center;padding:40px 20px;color:var(--ink-2);font-size:14px}
+
+  @media (max-width:760px){
+    .acc-body{grid-template-columns:1fr}
+    .field + .field{border-inline-start:0;border-top:1px solid var(--hair)}
+    .top-in{padding:12px 14px}
+    main{padding:16px 14px 50px}
+    .brand h1{font-size:16px}
+    .back{font-size:12.5px;padding:8px 11px}
+    .brand p{font-size:11px}
+    .acc-head{flex-wrap:wrap}
+    .chips{order:3;width:100%}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z" stroke="#e8d200" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12.2l2.1 2.1L15.4 10" stroke="#e8d200" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <h1>لوحة التحكم</h1>
+        <p>مسابقة العلوم · الصف الثالث · الأستاذ عبدالله محمد عامر</p>
+      </div>
+    </div>
+    <a class="back" href="/">← شاشة المدرّس</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>إدارة حسابات المعلّمين</h2>
+    <p>من هنا تغيّر بريد أي حساب أو كلمة مروره، وتوقف أي حساب أو ترجعه. الحساب الموقوف لا يدخل ولا يفتح شاشة المدرّس، وأي جهاز داخل به يخرج فورًا. حسابا الإدارة لا يمكن تغيير بريدهما ولا إيقافهما.</p>
+    <span class="who"><span class="dot"></span><span id="who">جارٍ التحقق…</span></span>
+  </section>
+
+  <div class="list" id="list">
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+  </div>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TOKEN_KEY = 'g3t-token-v1';
+const ADMINS = ['abdallaamer101@gmail.com', 'admin@admin.com'];
+const list = document.getElementById('list');
+const who = document.getElementById('who');
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+
+function toast(msg, kind) {
+  clearTimeout(toastTimer);
+  toastEl.textContent = msg;
+  toastEl.className = 'show ' + (kind || '');
+  toastTimer = setTimeout(() => { toastEl.className = ''; }, 3800);
+}
+function token() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+async function api(path, opts) {
+  const r = await fetch(path, Object.assign({ headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token() } }, opts || {}));
+  let j = null; try { j = await r.json(); } catch (e) {}
+  return { status: r.status, body: j || {} };
+}
+function fail(title, text) {
+  list.innerHTML = '<div class="acc"><div class="empty"><b>' + title + '</b><br>' + text + '</div></div>';
+  who.textContent = 'غير مسجّل';
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function card(a) {
+  const isAdm = ADMINS.includes(a.email);
+  const el = document.createElement('section');
+  el.className = 'acc';
+  el.innerHTML = `
+    <div class="acc-head">
+      <div class="avatar">${esc(a.email.slice(0, 1).toUpperCase())}</div>
+      <div class="acc-title">
+        <div class="mail">${esc(a.email)}</div>
+        <div class="meta">أُنشئ ${new Date(a.created_at).toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+      </div>
+      <div class="chips">
+        ${isAdm ? '<span class="chip adm">حساب إدارة</span>' : ''}
+        <span class="chip ${a.disabled ? 'off' : 'on'}">${a.disabled ? 'موقوف' : 'مفعّل'}</span>
+      </div>
+    </div>
+    <div class="acc-body">
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <div class="row">
+          <input type="email" value="${esc(a.email)}" data-email ${isAdm ? 'disabled' : ''} />
+          <button class="btn primary" data-save ${isAdm ? 'disabled title="حساب الإدارة لا يمكن تغيير بريده"' : ''}>حفظ</button>
+        </div>
+        <p class="hint">${isAdm ? 'بريد حساب الإدارة ثابت.' : 'لو غيّرته، الحساب يدخل بالبريد الجديد من غير ما تتغير بياناته.'}</p>
+      </div>
+      <div class="field">
+        <label>كلمة مرور جديدة</label>
+        <div class="row">
+          <input type="password" placeholder="8 أحرف على الأقل" data-pw />
+          <button class="btn eye" data-eye title="إظهار" aria-label="إظهار">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.7"/></svg>
+          </button>
+          <button class="btn" data-setpw>تعيين</button>
+        </div>
+        <p class="hint">التعيين يخرج كل الأجهزة الداخلة بهذا الحساب، فالباسورد القديم ما يبقاش ينفع.</p>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="note">${isAdm ? 'حساب الإدارة محمي: لا يُوقف ولا يُحذف.' : (a.disabled ? 'الحساب موقوف ولا يستطيع الدخول.' : 'الحساب يعمل بشكل طبيعي.')}</span>
+      <button class="btn ${a.disabled ? 'go' : 'stop'}" data-toggle ${isAdm ? 'disabled title="حساب الإدارة محمي"' : ''}>${a.disabled ? 'تفعيل الحساب' : 'إيقاف الحساب'}</button>
+    </div>`;
+
+  const em = el.querySelector('[data-email]');
+  el.querySelector('[data-save]').onclick = async () => {
+    if (em.value.trim() === a.email) return toast('البريد كما هو.');
+    const r = await api('/api/admin/update', { method: 'POST', body: JSON.stringify({ id: a.id, email: em.value }) });
+    if (r.status !== 200) return toast(r.body.error || 'تعذر الحفظ', 'err');
+    toast('تم حفظ البريد: ' + r.body.account.email, 'ok'); load();
+  };
+  const pw = el.querySelector('[data-pw]');
+  el.querySelector('[data-eye]').onclick = () => { pw.type = pw.type === 'password' ? 'text' : 'password'; };
+  el.querySelector('[data-setpw]').onclick = async () => {
+    if (pw.value.length < 8) return toast('كلمة المرور 8 أحرف على الأقل', 'err');
+    const r = await api('/api/admin/update', { method: 'POST', body: JSON.stringify({ id: a.id, password: pw.value }) });
+    if (r.status !== 200) return toast(r.body.error || 'تعذر التعيين', 'err');
+    pw.value = '';
+    toast('تم تعيين كلمة مرور جديدة لهذا الحساب.', 'ok');
+  };
+  el.querySelector('[data-toggle]').onclick = async () => {
+    const off = !a.disabled;
+    if (off && !window.confirm('إيقاف ' + a.email + '؟ مش هيقدر يدخل.')) return;
+    const r = await api('/api/admin/update', { method: 'POST', body: JSON.stringify({ id: a.id, disabled: off }) });
+    if (r.status !== 200) return toast(r.body.error || 'تعذر التغيير', 'err');
+    toast(off ? 'تم إيقاف الحساب.' : 'تم تفعيل الحساب.', 'ok'); load();
+  };
+  return el;
+}
+
+async function load() {
+  if (!token()) return fail('سجّل الدخول الأول', 'ادخل من شاشة المدرّس، وبعدها ارجع لهذه الصفحة.');
+  const r = await api('/api/admin/accounts');
+  if (r.status === 401) return fail('سجّل الدخول أولاً', 'ادخل من شاشة المدرّس، وبعدها ارجع لهذه الصفحة.');
+  if (r.status === 403) return fail('هذه الصفحة لحسابَي الإدارة فقط', 'الحساب الحالي لا يملك صلاحية إدارة الحسابات.');
+  if (r.status !== 200) return fail('تعذر تحميل الحسابات', 'جرّب تحديث الصفحة.');
+  who.textContent = 'أنت داخل بحساب: ' + r.body.me;
+  list.innerHTML = '';
+  const accounts = r.body.accounts || [];
+  if (!accounts.length) { list.innerHTML = '<div class="acc"><div class="empty">لا توجد حسابات بعد.</div></div>'; return; }
+  accounts.forEach((a) => list.appendChild(card(a)));
+}
+load();
+</script>
+</body>
+</html>
