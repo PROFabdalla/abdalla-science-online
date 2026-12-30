@@ -1,0 +1,18 @@
+name = "g3-science-quiz"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GOOGLE_CLIENT_ID = "781058508091-4p04cghtb3jjhttrcvou0l6m2gbndhon.apps.googleusercontent.com"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "g3quiz"
+database_id = "e6dedfd6-1eb7-4c00-b342-543c28eff32d"
+
+[triggers]
+crons = ["17 * * * *"]
